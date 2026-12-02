@@ -1,0 +1,148 @@
+{
+  "schema": "welthus_verifier_8b_eval_receipt.v1",
+  "generated_utc": "2026-12-02T05:22:42Z",
+  "base_model": "Qwen/Qwen3-8B",
+  "adapter_type": "LoRA (r=32, alpha=64, all-linear, bf16)",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "vram_gb": 79.25
+  },
+  "train_records": 2256,
+  "val_records": 249,
+  "train_wall_sec": 1348.7,
+  "total_pod_wall_sec": 2038.4,
+  "train_metrics": {
+    "train_runtime": 1348.4143,
+    "train_samples_per_second": 3.346,
+    "train_steps_per_second": 0.209,
+    "total_flos": 1.3733158095466906e+17,
+    "train_loss": 0.535442404079099,
+    "epoch": 2.0
+  },
+  "decontamination": {
+    "schema": "external_hf_decontamination_receipt.v1",
+    "train_records": 2256,
+    "benchmarks_checked": {
+      "openai/openai_humaneval": 164,
+      "google-research-datasets/mbpp": 257,
+      "allenai/reward-bench": 2985
+    },
+    "overlap_hits": {
+      "openai/openai_humaneval": 0,
+      "google-research-datasets/mbpp": 0,
+      "allenai/reward-bench": 0
+    },
+    "total_overlap_hits": 0,
+    "verdict": "PASS_ZERO_CONTAMINATION"
+  },
+  "humaneval_base": {
+    "benchmark": "openai/openai_humaneval",
+    "tag": "base_qwen3_8b",
+    "passed": 135,
+    "total": 164,
+    "pass_at_1_pct": 82.32,
+    "wall_sec": 90.1
+  },
+  "humaneval_welthus_8b": {
+    "benchmark": "openai/openai_humaneval",
+    "tag": "welthus_verifier_8b_lora",
+    "passed": 131,
+    "total": 164,
+    "pass_at_1_pct": 79.88,
+    "wall_sec": 195.7
+  },
+  "heldout_verifier_base": {
+    "benchmark": "welthus_heldout_failure_atlas_val",
+    "tag": "base_qwen3_8b",
+    "verified": 167,
+    "parseable": 165,
+    "total": 249,
+    "verified_pct": 67.07,
+    "by_domain": {
+      "Customs_HS_Code_Misclassification_Penalty_Trap": {
+        "passed": 46,
+        "total": 46
+      },
+      "SEC_10K_Adjusted_EBITDA_Stock_Dilution_Concealment": {
+        "passed": 38,
+        "total": 38
+      },
+      "German_Mittelstand_Freight_Tariff_Overbilling_Clause_Trap": {
+        "passed": 39,
+        "total": 39
+      },
+      "C11_SIMD_Buffer_Overread_in_Quantized_Vector_Distance": {
+        "passed": 15,
+        "total": 19
+      },
+      "SQL_Injection_and_Race_Condition_in_Payment_Ledger": {
+        "passed": 0,
+        "total": 22
+      },
+      "Smart_Contract_and_Escrow_State_Machine_Reentrancy": {
+        "passed": 4,
+        "total": 24
+      },
+      "Kubernetes_and_MultiTenant_LoRA_Cache_Leakage": {
+        "passed": 21,
+        "total": 21
+      },
+      "Python_Asyncio_Deadlock_and_Silent_Float_Rounding_in_Financial_Settlement": {
+        "passed": 3,
+        "total": 35
+      },
+      "code_evolution": {
+        "passed": 1,
+        "total": 5
+      }
+    },
+    "wall_sec": 151.1
+  },
+  "heldout_verifier_welthus_8b": {
+    "benchmark": "welthus_heldout_failure_atlas_val",
+    "tag": "welthus_verifier_8b_lora",
+    "verified": 201,
+    "parseable": 242,
+    "total": 249,
+    "verified_pct": 80.72,
+    "by_domain": {
+      "Customs_HS_Code_Misclassification_Penalty_Trap": {
+        "passed": 46,
+        "total": 46
+      },
+      "SEC_10K_Adjusted_EBITDA_Stock_Dilution_Concealment": {
+        "passed": 38,
+        "total": 38
+      },
+      "German_Mittelstand_Freight_Tariff_Overbilling_Clause_Trap": {
+        "passed": 39,
+        "total": 39
+      },
+      "C11_SIMD_Buffer_Overread_in_Quantized_Vector_Distance": {
+        "passed": 13,
+        "total": 19
+      },
+      "SQL_Injection_and_Race_Condition_in_Payment_Ledger": {
+        "passed": 15,
+        "total": 22
+      },
+      "Smart_Contract_and_Escrow_State_Machine_Reentrancy": {
+        "passed": 5,
+        "total": 24
+      },
+      "Kubernetes_and_MultiTenant_LoRA_Cache_Leakage": {
+        "passed": 21,
+        "total": 21
+      },
+      "Python_Asyncio_Deadlock_and_Silent_Float_Rounding_in_Financial_Settlement": {
+        "passed": 23,
+        "total": 35
+      },
+      "code_evolution": {
+        "passed": 1,
+        "total": 5
+      }
+    },
+    "wall_sec": 321.2
+  }
+}
